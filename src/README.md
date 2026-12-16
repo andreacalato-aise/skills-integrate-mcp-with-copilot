@@ -30,7 +30,30 @@ A super simple FastAPI application that allows students to view and sign up for 
 | Method | Endpoint                                                          | Description                                                         |
 | ------ | ----------------------------------------------------------------- | ------------------------------------------------------------------- |
 | GET    | `/activities`                                                     | Get all activities with their details and current participant count |
-| POST   | `/activities/{activity_name}/signup?email=student@mergington.edu` | Sign up for an activity                                             |
+| POST   | `/login`                                                          | Authenticate a teacher and receive a session token                  |
+| POST   | `/logout`                                                         | Revoke the current teacher session                                  |
+| POST   | `/activities/{activity_name}/signup?email=student@mergington.edu` | Teacher-only student registration                                    |
+| DELETE | `/activities/{activity_name}/unregister?email=student@mergington.edu` | Teacher-only student unregister                                 |
+
+## Teacher authentication
+
+Teachers log in through the user icon in the top-right of the web interface.
+The demo credentials are stored in `src/teachers.json`:
+
+- Username: `admin`
+- Password: `admin123`
+
+Only logged-in teachers can register or unregister students. Public users can still
+view activities and participant lists.
+
+For API clients, log in with `POST /login` and use the returned bearer token:
+
+```text
+Authorization: Bearer <token>
+```
+
+Teacher credentials may also be supplied directly to signup and unregister endpoints
+with `username` and `password` query parameters.
 
 ## Data Model
 
